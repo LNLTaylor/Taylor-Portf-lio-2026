@@ -1,6 +1,7 @@
 title: Dashboard
 category: analytics
 description: Visualização de indicadores para acompanhar resultados e apoiar decisões.
-price: "A partir de R$ 400"
 published: true
+featured: false
+status: production
 order: 80

@@ -6,6 +6,13 @@ const webUrl = z
   .url()
   .refine((value) => /^https?:\/\//i.test(value), "Use um link começando com http:// ou https://.");
 
+const localOrWebUrl = z
+  .string()
+  .refine(
+    (value) => /^https?:\/\//i.test(value) || /^\/?[^/]/.test(value),
+    "Use um link http://, https:// ou um caminho local.",
+  );
+
 const projects = defineCollection({
   loader: glob({ base: "./src/content/projects", pattern: "**/*.md" }),
   schema: z.object({
@@ -20,6 +27,19 @@ const projects = defineCollection({
     decisions: z.string().optional(),
     outcome: z.string().optional(),
     technologies: z.string().optional(),
+    gallery: z.array(z.object({
+      src: z.string(),
+      alt: z.string().optional(),
+      caption: z.string().optional(),
+    })).optional(),
+    attachments: z.array(z.object({
+      title: z.string(),
+      url: localOrWebUrl,
+    })).optional(),
+    links: z.array(z.object({
+      title: z.string(),
+      url: webUrl,
+    })).optional(),
     live_url: webUrl.optional(),
     source_url: webUrl.optional(),
     featured: z.boolean().default(false),
@@ -43,9 +63,13 @@ const services = defineCollection({
   loader: glob({ base: "./src/content/services", pattern: "**/*.yaml" }),
   schema: z.object({
     title: z.string(),
-    category: z.enum(["web", "design", "analytics", "maintenance"]),
+    category: z.enum(["web", "design", "analytics", "identity", "maintenance"]),
     description: z.string(),
-    price: z.string(),
+    short_label: z.string().optional(),
+    cover: z.string().optional(),
+    cover_alt: z.string().optional(),
+    featured: z.boolean().default(false),
+    status: z.enum(["available", "production"]).default("available"),
     published: z.boolean().default(true),
     order: z.coerce.number().int().default(100),
   }),
@@ -58,7 +82,6 @@ const products = defineCollection({
     summary: z.string(),
     cover: z.string().optional(),
     cover_alt: z.string().optional(),
-    price: z.string().optional(),
     purchase_url: webUrl.optional(),
     published: z.boolean().default(false),
     order: z.coerce.number().int().default(100),
@@ -80,6 +103,10 @@ const site = defineCollection({
     instagram: webUrl,
     tiktok: webUrl.optional(),
     resume: z.string().optional(),
+    devt_title: z.string().optional(),
+    devt_text: z.string().optional(),
+    siafo_title: z.string().optional(),
+    siafo_text: z.string().optional(),
     seo_description: z.string(),
     footer_note: z.string(),
   }),

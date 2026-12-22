@@ -34,7 +34,7 @@ const products = (await getCollection("products", ({ data }) => data.published))
                 )}
               </div>
               <div class="project-card-copy">
-                {product.data.price && <div class="project-meta"><span>Produto digital</span><span>{product.data.price}</span></div>}
+                <div class="project-meta"><span>Produto digital</span></div>
                 <h2 class="product-title">{product.data.title}</h2>
                 <p>{product.data.summary}</p>
                 {product.data.purchase_url && (

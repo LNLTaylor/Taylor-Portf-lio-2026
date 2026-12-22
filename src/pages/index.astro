@@ -2,7 +2,7 @@
 import { getCollection, getEntry } from "astro:content";
 import ProjectCard from "../components/ProjectCard.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { localUrl } from "../data/links";
+import { localUrl, mediaUrl } from "../data/links";
 
 const siteEntry = await getEntry("site", "settings");
 if (!siteEntry) throw new Error("Dados do portfólio não encontrados.");
@@ -13,15 +13,9 @@ const projects = (await getCollection("projects", ({ data }) => data.published))
   .slice(0, 3);
 const services = (await getCollection("services", ({ data }) => data.published))
   .sort((a, b) => a.data.order - b.data.order);
-const featuredServices = ["web", "design", "analytics"]
-  .map((category) => services.find((service) => service.data.category === category))
-  .filter((service) => service !== undefined);
-const serviceLabels: Record<string, string> = {
-  web: "Web",
-  design: "Design",
-  analytics: "Dados",
-  maintenance: "Manutenção",
-};
+const featuredServices = services
+  .filter((service) => service.data.status === "available" && service.data.featured)
+  .slice(0, 7);
 ---
 
 <SiteLayout
@@ -61,46 +55,54 @@ const serviceLabels: Record<string, string> = {
     <a class="hero-scroll" href="#trabalhos"><span></span> Deslize para explorar</a>
   </section>
 
-  {
-    projects.length ? (
-      <section id="trabalhos" class="section-shell section-block">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">01 / TRABALHOS</p>
-            <h2>Feito para <span>fazer sentido.</span></h2>
-          </div>
-          <a class="text-link" href={localUrl("projects.html")}>Todos os projetos <span aria-hidden="true">→</span></a>
+  {projects.length > 0 && (
+    <section id="trabalhos" class="section-shell section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / TRABALHOS</p>
+          <h2>Feito para <span>fazer sentido.</span></h2>
         </div>
-        <div class="project-grid">
-          {projects.map((project) => <ProjectCard project={project} />)}
+        <a class="text-link" href={localUrl("projects.html")}>Todos os projetos <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="project-grid">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+  )}
+
+  {featuredServices.length > 0 && (
+    <section class="section-shell section-block service-showcase" id="servicos">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / EM FOCO</p>
+          <h2>Soluções para<br /><span>crescer com clareza.</span></h2>
         </div>
-      </section>
-    ) : (
-      <section id="trabalhos" class="section-shell section-block">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">01 / SERVIÇOS</p>
-            <h2>O que posso criar<br /><span>com você.</span></h2>
-          </div>
-          <a class="text-link" href={localUrl("services.html")}>Ver todos os serviços <span aria-hidden="true">→</span></a>
-        </div>
-        {featuredServices.length > 0 ? (
-          <div class="service-list">
-            {featuredServices.map((service) => (
-              <article class="service-row">
-                <span class="service-category">{serviceLabels[service.data.category]}</span>
-                <div class="service-copy"><h2>{service.data.title}</h2><p>{service.data.description}</p></div>
-                <span class="service-price">{service.data.price}</span>
-                <a class="service-arrow" href={localUrl("contact.html")} aria-label={`Conversar sobre ${service.data.title}`}>↗</a>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div class="empty-state"><p>Estou preparando esta página. Enquanto isso, entre em contato para conversar sobre o que você precisa.</p></div>
-        )}
-      </section>
-    )
-  }
+        <a class="text-link" href={localUrl("services.html")}>Explorar serviços <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="service-card-grid">
+        {featuredServices.map((service) => {
+          const cover = mediaUrl(service.data.cover);
+          const requestUrl = `contact.html?assunto=${encodeURIComponent(service.data.title)}`;
+          return (
+            <article class="service-card">
+              <div class="service-card-media">
+                {cover ? (
+                  <img src={cover} alt={service.data.cover_alt || service.data.title} width="900" height="600" loading="lazy" />
+                ) : (
+                  <span>{service.data.short_label || service.data.title}</span>
+                )}
+              </div>
+              <div class="service-card-copy">
+                <h3>{service.data.title}</h3>
+                <p>{service.data.description}</p>
+                <a class="text-link" href={localUrl(requestUrl)}>Solicitar projeto <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
 
   <section class="manifesto-band">
     <div class="section-shell manifesto-inner">

@@ -3,13 +3,13 @@ media:
     label: Imagens
     input: public/media/images
     output: /media/images
-    extensions: [jpg, jpeg, png, webp]
+    extensions: [jpg, jpeg, png, webp, avif, svg]
     rename: safe
   - name: documents
     label: Documentos
     input: public/media/documents
     output: /media/documents
-    extensions: [pdf]
+    extensions: [pdf, zip, doc, docx, xls, xlsx, ppt, pptx, csv, txt]
     rename: safe
 
 content:
@@ -37,6 +37,10 @@ content:
           media: documents
           path: public/media/documents
           extensions: [pdf]
+      - { name: devt_title, label: Título da seção Dev-T, type: string }
+      - { name: devt_text, label: Texto sobre Dev-T, type: text }
+      - { name: siafo_title, label: Título da seção SIAFO, type: string }
+      - { name: siafo_text, label: Texto sobre SIAFO, type: text }
       - { name: seo_description, label: Descrição para buscadores, type: text, required: true }
       - { name: footer_note, label: Mensagem do rodapé, type: text, required: true }
     operations:
@@ -79,6 +83,25 @@ content:
       - { name: decisions, label: Processo e decisões, type: text }
       - { name: outcome, label: Resultado e aprendizados, type: text }
       - { name: technologies, label: Tecnologias (separadas por vírgula), type: string }
+      - name: gallery
+        label: Galeria do projeto
+        type: list
+        fields:
+          - { name: src, label: Imagem, type: image, options: { media: images, path: public/media/images/projects, extensions: [jpg, jpeg, png, webp] } }
+          - { name: alt, label: Texto alternativo, type: string }
+          - { name: caption, label: Legenda, type: text }
+      - name: attachments
+        label: Anexos
+        type: list
+        fields:
+          - { name: title, label: Nome do arquivo, type: string, required: true }
+          - { name: url, label: Arquivo ou link local, type: file, options: { media: documents, path: public/media/documents, extensions: [pdf, zip, doc, docx, xls, xlsx, ppt, pptx, csv] } }
+      - name: links
+        label: Links relacionados
+        type: list
+        fields:
+          - { name: title, label: Texto do link, type: string, required: true }
+          - { name: url, label: URL, type: string, required: true }
       - { name: live_url, label: Link da demonstração, type: string }
       - { name: source_url, label: Link do código, type: string }
       - { name: featured, label: Destacar na página inicial, type: boolean, default: false }
@@ -123,7 +146,7 @@ content:
     format: yaml
     view:
       primary: title
-      fields: [title, category, price, published]
+      fields: [title, category, status, featured, published]
     fields:
       - { name: title, label: Serviço, type: string, required: true }
       - name: category
@@ -134,9 +157,26 @@ content:
             - { name: web, label: Web }
             - { name: design, label: Design }
             - { name: analytics, label: Dados e análise }
+            - { name: identity, label: Identidade visual }
             - { name: maintenance, label: Manutenção }
       - { name: description, label: O que está incluído, type: text, required: true }
-      - { name: price, label: Preço ou indicação de orçamento, type: string, required: true }
+      - { name: short_label, label: Nome curto para a propaganda, type: string }
+      - name: cover
+        label: Imagem de propaganda
+        type: image
+        options:
+          media: images
+          path: public/media/images/services
+          extensions: [jpg, jpeg, png, webp]
+      - { name: cover_alt, label: Descrição da imagem, type: string }
+      - name: status
+        label: Situação
+        type: select
+        options:
+          values:
+            - { name: available, label: Disponível para contratação }
+            - { name: production, label: Em produção - não contratável }
+      - { name: featured, label: Destacar na página inicial, type: boolean, default: false }
       - { name: order, label: Ordem de exibição, type: number, default: 100 }
       - { name: published, label: Exibir no portfólio, type: boolean, default: true }
     operations:
@@ -152,7 +192,7 @@ content:
     format: yaml
     view:
       primary: title
-      fields: [title, price, published]
+      fields: [title, published]
     fields:
       - { name: title, label: Nome do produto, type: string, required: true }
       - { name: summary, label: Descrição, type: text, required: true }
@@ -164,7 +204,6 @@ content:
           path: public/media/images/products
           extensions: [jpg, jpeg, png, webp]
       - { name: cover_alt, label: Descrição da imagem, type: string }
-      - { name: price, label: Preço, type: string }
       - { name: purchase_url, label: Link de compra, type: string }
       - { name: order, label: Ordem de exibição, type: number, default: 100 }
       - { name: published, label: Exibir no portfólio, type: boolean, default: false }

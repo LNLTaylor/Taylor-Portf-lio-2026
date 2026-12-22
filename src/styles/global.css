@@ -793,6 +793,144 @@ p {
   line-height: 1.6;
 }
 
+.service-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.service-card {
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.service-card-media {
+  display: grid;
+  min-height: 14rem;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 72% 28%, var(--color-accent), transparent 18rem),
+    var(--color-filter-bg);
+  color: var(--color-filter-text);
+}
+
+.service-card-media img {
+  width: 100%;
+  height: 14rem;
+  object-fit: cover;
+}
+
+.service-card-media > span {
+  max-width: 10rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+  text-align: center;
+}
+
+.service-card-copy {
+  padding: 1.35rem;
+}
+
+.service-card-copy h3,
+.production-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 550;
+  letter-spacing: -0.05em;
+}
+
+.service-card-copy p,
+.production-card p {
+  min-height: 3.9rem;
+  margin: 0.55rem 0 1.2rem;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.service-action {
+  justify-self: end;
+  color: var(--color-ink);
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.25rem;
+}
+
+.production-services {
+  margin-top: 6rem;
+}
+
+.production-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.production-card {
+  min-height: 12rem;
+  padding: 1.35rem;
+  border: 1px dashed var(--color-line);
+  opacity: 0.72;
+}
+
+.production-status {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  color: var(--color-accent);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.ecosystem-card {
+  display: grid;
+  min-height: 24rem;
+  align-content: end;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.ecosystem-card-primary {
+  background: var(--color-filter-bg);
+  color: var(--color-filter-text);
+}
+
+.ecosystem-card-primary p,
+.ecosystem-card-primary .text-link {
+  color: var(--color-filter-text);
+}
+
+.ecosystem-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+}
+
+.ecosystem-card > p:not(.eyebrow) {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
 .certificate-list {
   border-top: 1px solid var(--color-line);
 }
@@ -975,6 +1113,68 @@ p {
   margin: 3rem auto 0;
 }
 
+.case-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 4rem;
+}
+
+.case-gallery figure {
+  margin: 0;
+}
+
+.case-gallery img {
+  display: block;
+  width: 100%;
+  max-height: 34rem;
+  object-fit: cover;
+  background: var(--color-surface);
+}
+
+.case-gallery figcaption {
+  margin-top: 0.6rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.case-rich-text {
+  max-width: 57rem;
+  margin: 4rem auto 0;
+  color: var(--color-muted);
+  line-height: 1.85;
+}
+
+.case-rich-text h2,
+.case-rich-text h3 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.case-rich-text img {
+  display: block;
+  width: 100%;
+  margin-block: 2rem;
+}
+
+.case-resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 57rem;
+  margin: 3rem auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.case-resources section {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
 .not-found {
   min-height: 65vh;
 }
@@ -1064,6 +1264,11 @@ p {
   }
 
   .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-card-grid,
+  .production-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1201,6 +1406,22 @@ p {
   .project-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .service-card-grid,
+  .production-grid,
+  .ecosystem-grid,
+  .case-gallery,
+  .case-resources {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card-media {
+    min-height: 11rem;
+  }
+
+  .ecosystem-card {
+    min-height: 20rem;
   }
 
   .project-cover {

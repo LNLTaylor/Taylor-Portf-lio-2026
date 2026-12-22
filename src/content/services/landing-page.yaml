@@ -1,6 +1,7 @@
 title: Landing Page
 category: web
 description: Página moderna para apresentar sua empresa e captar clientes.
-price: "A partir de R$ 600"
+featured: true
+status: available
 published: true
 order: 10
