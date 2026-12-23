@@ -1090,7 +1090,7 @@ p {
   color: var(--color-filter-text);
 }
 
-.ecosystem-card-primary > p:not(.eyebrow) {
+.ecosystem-card.ecosystem-card-primary > p:not(.eyebrow) {
   color: var(--color-filter-text);
 }
 
