@@ -21,6 +21,24 @@ test("todas as páginas principais abrem com título e conteúdo", async ({ page
   }
 });
 
+test("a página inicial destaca três serviços e revela os demais sob demanda", async ({ page }) => {
+  await page.goto("index.html");
+
+  const showcase = page.locator("#solucoes");
+  await expect(showcase.locator(":scope > .service-card-grid > .service-card")).toHaveCount(3);
+
+  const moreServices = showcase.locator(".more-services");
+  await expect(moreServices.locator(".service-card")).toHaveCount(4);
+  await expect(moreServices.locator(".service-card").first()).toBeHidden();
+
+  await moreServices.locator("summary").click();
+  await expect(moreServices.locator(".service-card").first()).toBeVisible();
+  await expect(moreServices.locator("summary")).toContainText("Mostrar menos");
+
+  await expect(page.getByRole("link", { name: /Iniciar conversa no WhatsApp/ })).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+  await expect(page.getByRole("link", { name: /Prefiro enviar um e-mail/ })).toHaveAttribute("href", /^mailto:/);
+});
+
 test("as páginas não criam rolagem horizontal em telas pequenas ou grandes", async ({ page }) => {
   for (const viewport of [
     { width: 320, height: 740 },
