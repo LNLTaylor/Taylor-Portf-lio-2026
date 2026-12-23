@@ -6,3 +6,12 @@ test-results/
 .env
 .env.*
 !.env.example
+README-PESSOAL.md
+README-PRIVADO.md
+*PESSOAL*.md
+*PRIVADO*.md
+*.private.*
+private/
+.private/
+backups/
+uploads-local/
