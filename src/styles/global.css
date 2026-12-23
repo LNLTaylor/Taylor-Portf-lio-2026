@@ -882,6 +882,10 @@ p {
     box-shadow 180ms ease;
 }
 
+.offer-card[hidden] {
+  display: none;
+}
+
 .offer-card:hover {
   transform: translateY(-0.35rem);
   border-color: var(--color-accent);
@@ -1083,6 +1087,10 @@ p {
 
 .ecosystem-card-primary p,
 .ecosystem-card-primary .text-link {
+  color: var(--color-filter-text);
+}
+
+.ecosystem-card-primary > p:not(.eyebrow) {
   color: var(--color-filter-text);
 }
 
