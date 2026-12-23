@@ -55,8 +55,10 @@ content:
     view:
       primary: title
       fields: [title, category, year, featured, published]
-      sort: year
-      order: desc
+      sort: [year]
+      default:
+        sort: year
+        order: desc
     fields:
       - { name: title, label: Nome do projeto, type: string, required: true }
       - { name: summary, label: Resumo, type: text, required: true }
@@ -65,10 +67,10 @@ content:
         type: select
         options:
           values:
-            - { name: development, label: Desenvolvimento }
-            - { name: design, label: Design }
-            - { name: data, label: Dados }
-            - { name: automation, label: Automação }
+            - { value: development, label: Desenvolvimento }
+            - { value: design, label: Design }
+            - { value: data, label: Dados }
+            - { value: automation, label: Automação }
       - { name: year, label: Ano, type: number }
       - { name: role, label: Meu papel no projeto, type: text }
       - name: cover
@@ -165,11 +167,11 @@ content:
         type: select
         options:
           values:
-            - { name: web, label: Web }
-            - { name: design, label: Design }
-            - { name: analytics, label: Dados e análise }
-            - { name: identity, label: Identidade visual }
-            - { name: maintenance, label: Manutenção }
+            - { value: web, label: Web }
+            - { value: design, label: Design }
+            - { value: analytics, label: Dados e análise }
+            - { value: identity, label: Identidade visual }
+            - { value: maintenance, label: Manutenção }
       - { name: description, label: O que está incluído, type: text, required: true }
       - { name: short_label, label: Nome curto para a propaganda, type: string }
       - name: cover
@@ -185,9 +187,9 @@ content:
         type: select
         options:
           values:
-            - { name: available, label: Disponível para contratação }
-            - { name: production, label: Em produção - não contratável }
-            - { name: inactive, label: Inativo - fora do escopo atual }
+            - { value: available, label: Disponível para contratação }
+            - { value: production, label: Em produção - não contratável }
+            - { value: inactive, label: Inativo - fora do escopo atual }
       - { name: featured, label: Destacar na página inicial, type: boolean, default: false }
       - { name: order, label: Ordem de exibição, type: number, default: 100 }
       - { name: published, label: Exibir no portfólio, type: boolean, default: true }
@@ -222,9 +224,9 @@ content:
         type: select
         options:
           values:
-            - { name: available, label: Disponível }
-            - { name: production, label: Em produção }
-            - { name: inactive, label: Inativo }
+            - { value: available, label: Disponível }
+            - { value: production, label: Em produção }
+            - { value: inactive, label: Inativo }
       - { name: featured, label: Destacar na página inicial, type: boolean, default: false }
       - { name: order, label: Ordem de exibição, type: number, default: 100 }
       - { name: published, label: Exibir no portfólio, type: boolean, default: false }
