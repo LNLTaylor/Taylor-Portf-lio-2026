@@ -85,23 +85,34 @@ content:
       - { name: technologies, label: Tecnologias (separadas por vírgula), type: string }
       - name: gallery
         label: Galeria do projeto
-        type: list
+        type: object
+        list: true
         fields:
           - { name: src, label: Imagem, type: image, options: { media: images, path: public/media/images/projects, extensions: [jpg, jpeg, png, webp] } }
           - { name: alt, label: Texto alternativo, type: string }
           - { name: caption, label: Legenda, type: text }
       - name: attachments
         label: Anexos
-        type: list
+        type: object
+        list: true
         fields:
           - { name: title, label: Nome do arquivo, type: string, required: true }
           - { name: url, label: Arquivo ou link local, type: file, options: { media: documents, path: public/media/documents, extensions: [pdf, zip, doc, docx, xls, xlsx, ppt, pptx, csv] } }
       - name: links
         label: Links relacionados
-        type: list
+        type: object
+        list: true
         fields:
           - { name: title, label: Texto do link, type: string, required: true }
           - { name: url, label: URL, type: string, required: true }
+      - name: body
+        label: Conteúdo detalhado
+        type: rich-text
+        description: Texto principal do estudo de caso, exibido abaixo das seções estruturadas.
+        options:
+          media: images
+          path: public/media/images/projects
+          extensions: [jpg, jpeg, png, webp]
       - { name: live_url, label: Link da demonstração, type: string }
       - { name: source_url, label: Link do código, type: string }
       - { name: featured, label: Destacar na página inicial, type: boolean, default: false }
