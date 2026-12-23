@@ -150,7 +150,7 @@ content:
       delete: true
 
   - name: services
-    label: Serviços e preços
+    label: Serviços
     type: collection
     path: src/content/services
     filename: "{primary}.yaml"
@@ -187,6 +187,7 @@ content:
           values:
             - { name: available, label: Disponível para contratação }
             - { name: production, label: Em produção - não contratável }
+            - { name: inactive, label: Inativo - fora do escopo atual }
       - { name: featured, label: Destacar na página inicial, type: boolean, default: false }
       - { name: order, label: Ordem de exibição, type: number, default: 100 }
       - { name: published, label: Exibir no portfólio, type: boolean, default: true }
@@ -203,7 +204,7 @@ content:
     format: yaml
     view:
       primary: title
-      fields: [title, published]
+      fields: [title, status, featured, published]
     fields:
       - { name: title, label: Nome do produto, type: string, required: true }
       - { name: summary, label: Descrição, type: text, required: true }
@@ -216,6 +217,15 @@ content:
           extensions: [jpg, jpeg, png, webp]
       - { name: cover_alt, label: Descrição da imagem, type: string }
       - { name: purchase_url, label: Link de compra, type: string }
+      - name: status
+        label: Situação
+        type: select
+        options:
+          values:
+            - { name: available, label: Disponível }
+            - { name: production, label: Em produção }
+            - { name: inactive, label: Inativo }
+      - { name: featured, label: Destacar na página inicial, type: boolean, default: false }
       - { name: order, label: Ordem de exibição, type: number, default: 100 }
       - { name: published, label: Exibir no portfólio, type: boolean, default: false }
     operations:

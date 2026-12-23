@@ -30,10 +30,9 @@ const featuredServices = services
       <p class="hero-headline">{site.headline}</p>
       <p class="hero-intro">{site.introduction}</p>
       <div class="hero-actions">
-        <a class="button button-primary" href={localUrl(projects.length ? "projects.html" : "services.html")}>
-          {projects.length ? "Explorar projetos" : "Conhecer serviços"} <span aria-hidden="true">↗</span>
-        </a>
-        <a class="text-link" href={`mailto:${site.email}`}>Vamos conversar <span aria-hidden="true">→</span></a>
+        <a class="button button-primary" href={localUrl("services.html")}>Conhecer serviços <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href={localUrl("projects.html")}>Galeria de projetos <span aria-hidden="true">→</span></a>
+        <a class="button button-quiet" href={localUrl("certificates.html")}>Certificados <span aria-hidden="true">→</span></a>
       </div>
       <div class="hero-socials" aria-label="Perfis profissionais">
         <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>

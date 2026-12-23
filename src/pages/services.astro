@@ -1,12 +1,19 @@
 ---
 import { getCollection } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { localUrl } from "../data/links";
+import { localUrl, mediaUrl } from "../data/links";
 
 const services = (await getCollection("services", ({ data }) => data.published))
   .sort((a, b) => a.data.order - b.data.order);
 const availableServices = services.filter((service) => service.data.status === "available");
 const productionServices = services.filter((service) => service.data.status === "production");
+const inactiveServices = services.filter((service) => service.data.status === "inactive");
+const categories = [
+  { id: "web", label: "Web" },
+  { id: "design", label: "Social Media" },
+  { id: "analytics", label: "Dados" },
+  { id: "identity", label: "Identidade" },
+];
 ---
 
 <SiteLayout title="Serviços" description="Serviços digitais e soluções de design, dados e tecnologia de Taylor Soares." currentPage="services">
@@ -17,16 +24,32 @@ const productionServices = services.filter((service) => service.data.status === 
   </section>
 
   <section class="section-shell section-block">
+    <div class="filter-row" role="group" aria-label="Filtrar serviços disponíveis">
+      <button class="filter-button is-active" type="button" data-service-filter="all" aria-pressed="true">Todos</button>
+      {categories.map((category) => <button class="filter-button" type="button" data-service-filter={category.id} aria-pressed="false">{category.label}</button>)}
+    </div>
     {availableServices.length ? (
-      <div class="service-list">
-        {availableServices.map((service) => (
-          <article class="service-row">
-            <span class="service-category">Disponível</span>
-            <div class="service-copy"><h2>{service.data.title}</h2><p>{service.data.description}</p></div>
-            <a class="service-action" href={localUrl(`contact.html?assunto=${encodeURIComponent(service.data.title)}`)}>Solicitar projeto <span aria-hidden="true">↗</span></a>
-            <a class="service-arrow" href={localUrl(`contact.html?assunto=${encodeURIComponent(service.data.title)}`)} aria-label={`Solicitar projeto de ${service.data.title}`}>↗</a>
-          </article>
-        ))}
+      <div class="offer-grid">
+        {availableServices.map((service) => {
+          const cover = mediaUrl(service.data.cover);
+          return (
+            <article class="offer-card" data-service-category={service.data.category}>
+              <div class="offer-media">
+                {cover ? (
+                  <img src={cover} alt={service.data.cover_alt || service.data.title} width="900" height="600" loading="lazy" />
+                ) : (
+                  <span class="offer-monogram">{service.data.short_label || service.data.title}</span>
+                )}
+                <span class="offer-status">Disponível</span>
+              </div>
+              <div class="offer-copy">
+                <h2>{service.data.title}</h2>
+                <p>{service.data.description}</p>
+                <a class="button button-primary offer-button" href={localUrl(`contact.html?assunto=${encodeURIComponent(service.data.title)}`)}>Solicitar projeto <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          );
+        })}
       </div>
     ) : (
       <div class="empty-state"><p>Os serviços estão sendo organizados. Entre em contato para conversar sobre sua necessidade.</p></div>
@@ -47,5 +70,26 @@ const productionServices = services.filter((service) => service.data.status === 
         </div>
       </div>
     )}
+    {inactiveServices.length > 0 && (
+      <div class="inactive-services">
+        <div class="section-heading">
+          <div><p class="eyebrow">FORA DO ESCOPO ATUAL</p><h2>Inativo <span>por enquanto.</span></h2></div>
+          <p class="section-aside">Essas opções permanecem registradas, mas não estão abertas para novas solicitações neste momento.</p>
+        </div>
+        <div class="inactive-grid">
+          {inactiveServices.map((service) => (
+            <article class="inactive-card" aria-label={`${service.data.title} inativo`}>
+              <span class="inactive-status"><i aria-hidden="true"></i> Inativo</span>
+              <h3>{service.data.title}</h3>
+              <p>{service.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
   </section>
 </SiteLayout>
+
+<script>
+  import "../scripts/service-filters.ts";
+</script>

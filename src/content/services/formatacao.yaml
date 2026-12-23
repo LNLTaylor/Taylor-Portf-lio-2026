@@ -3,5 +3,5 @@ category: maintenance
 description: Instalação e configuração do sistema para recuperar o computador.
 published: true
 featured: false
-status: production
+status: inactive
 order: 90

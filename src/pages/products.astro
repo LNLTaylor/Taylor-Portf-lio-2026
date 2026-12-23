@@ -5,6 +5,9 @@ import { mediaUrl } from "../data/links";
 
 const products = (await getCollection("products", ({ data }) => data.published))
   .sort((a, b) => a.data.order - b.data.order);
+const availableProducts = products.filter((product) => product.data.status === "available");
+const productionProducts = products.filter((product) => product.data.status === "production");
+const inactiveProducts = products.filter((product) => product.data.status === "inactive");
 ---
 
 <SiteLayout title="Produtos" description="Produtos digitais de Taylor Soares." currentPage="products">
@@ -14,9 +17,9 @@ const products = (await getCollection("products", ({ data }) => data.published))
     <p class="page-lede">Recursos digitais criados para resolver tarefas e deixar o trabalho mais simples.</p>
   </section>
   <section class="section-shell section-block">
-    {products.length ? (
+    {availableProducts.length ? (
       <div class="project-grid">
-        {products.map((product) => {
+        {availableProducts.map((product) => {
           const cover = mediaUrl(product.data.cover);
           return (
             <article class="project-card product-card">
@@ -49,7 +52,27 @@ const products = (await getCollection("products", ({ data }) => data.published))
       </div>
     ) : (
       <div class="empty-state">
-        <p>Quando houver recursos digitais prontos para compartilhar, eles estarão disponíveis aqui.</p>
+        <p>Os primeiros recursos digitais estão sendo preparados. Em breve, novos produtos poderão ser solicitados ou adquiridos aqui.</p>
+      </div>
+    )}
+    {productionProducts.length > 0 && (
+      <div class="production-services">
+        <div class="section-heading"><div><p class="eyebrow">EM PRODUÇÃO</p><h2>Próximos <span>produtos.</span></h2></div></div>
+        <div class="production-grid">
+          {productionProducts.map((product) => (
+            <article class="production-card"><span class="production-status">Em produção</span><h3>{product.data.title}</h3><p>{product.data.summary}</p></article>
+          ))}
+        </div>
+      </div>
+    )}
+    {inactiveProducts.length > 0 && (
+      <div class="inactive-services">
+        <div class="section-heading"><div><p class="eyebrow">FORA DO ESCOPO ATUAL</p><h2>Produtos <span>inativos.</span></h2></div></div>
+        <div class="inactive-grid">
+          {inactiveProducts.map((product) => (
+            <article class="inactive-card"><span class="inactive-status"><i aria-hidden="true"></i> Inativo</span><h3>{product.data.title}</h3><p>{product.data.summary}</p></article>
+          ))}
+        </div>
       </div>
     )}
   </section>
