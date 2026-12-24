@@ -53,6 +53,8 @@ const certificates = defineCollection({
     title: z.string(),
     institution: z.string(),
     issued_at: z.string().optional(),
+    image: z.string().optional(),
+    image_alt: z.string().optional(),
     verification_url: webUrl.optional(),
     attachment: z.string().optional(),
     published: z.boolean().default(false),

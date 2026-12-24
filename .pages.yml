@@ -137,6 +137,14 @@ content:
       - { name: title, label: Curso ou certificado, type: string, required: true }
       - { name: institution, label: Instituição emissora, type: string, required: true }
       - { name: issued_at, label: Data de emissão, type: date, default: "", options: { format: "yyyy-MM" } }
+      - name: image
+        label: Imagem do certificado
+        type: image
+        options:
+          media: images
+          path: public/media/images/certificates
+          extensions: [jpg, jpeg, png, webp]
+      - { name: image_alt, label: Descrição da imagem, type: string }
       - { name: verification_url, label: Link de verificação, type: string }
       - name: attachment
         label: Certificado em PDF

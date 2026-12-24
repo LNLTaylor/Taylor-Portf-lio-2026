@@ -39,6 +39,15 @@ test("a página inicial destaca três serviços e revela os demais sob demanda",
   await expect(page.getByRole("link", { name: /Prefiro enviar um e-mail/ })).toHaveAttribute("href", /^mailto:/);
 });
 
+test("certificados são apresentados em uma galeria de cartões", async ({ page }) => {
+  await page.goto("certificates.html");
+
+  const certificateCards = page.locator(".certificate-grid > .certificate-row");
+  await expect(certificateCards).toHaveCount(1);
+  await expect(certificateCards.first().getByRole("heading", { level: 2 })).toHaveText("Programação e Design responsivo");
+  await expect(certificateCards.first()).toContainText("FreeCodeCamp");
+});
+
 test("as páginas não criam rolagem horizontal em telas pequenas ou grandes", async ({ page }) => {
   for (const viewport of [
     { width: 320, height: 740 },

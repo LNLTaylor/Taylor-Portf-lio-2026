@@ -15,15 +15,25 @@ const certificates = (await getCollection("certificates", ({ data }) => data.pub
   </section>
   <section class="section-shell section-block">
     {certificates.length ? (
-      <div class="certificate-list">
+      <div class="certificate-grid">
         {certificates.map((certificate) => {
           const attachment = mediaUrl(certificate.data.attachment);
+          const image = mediaUrl(certificate.data.image);
           return (
             <article class="certificate-row">
-              <div><span class="eyebrow">{certificate.data.issued_at ?? "FORMAÇÃO"}</span><h2>{certificate.data.title}</h2><p>{certificate.data.institution}</p></div>
-              <div class="certificate-actions">
-                {attachment && <a class="text-link" href={attachment} target="_blank" rel="noopener noreferrer">Abrir PDF <span aria-hidden="true">↗</span></a>}
-                {certificate.data.verification_url && <a class="text-link" href={certificate.data.verification_url} target="_blank" rel="noopener noreferrer">Verificar <span aria-hidden="true">↗</span></a>}
+              {image && (
+                <a class="certificate-image" href={image} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar imagem do certificado: ${certificate.data.title}`}>
+                  <img src={image} alt={certificate.data.image_alt || `${certificate.data.title} — ${certificate.data.institution}`} loading="lazy" />
+                </a>
+              )}
+              <div class="certificate-info">
+                <span class="eyebrow">{certificate.data.issued_at ?? "FORMAÇÃO"}</span>
+                <h2>{certificate.data.title}</h2>
+                <p>{certificate.data.institution}</p>
+                <div class="certificate-actions">
+                  {attachment && <a class="text-link" href={attachment} target="_blank" rel="noopener noreferrer">Abrir PDF <span aria-hidden="true">↗</span></a>}
+                  {certificate.data.verification_url && <a class="text-link" href={certificate.data.verification_url} target="_blank" rel="noopener noreferrer">Verificar <span aria-hidden="true">↗</span></a>}
+                </div>
               </div>
             </article>
           );
