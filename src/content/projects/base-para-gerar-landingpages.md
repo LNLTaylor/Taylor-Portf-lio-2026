@@ -30,6 +30,16 @@ summary: >
       Revise as regras em css/responsive.css para os breakpoints do projeto.
       Remova seções que não sejam relevantes e use apenas depoimentos e resultados autorizados.
       Atualize título, descrição, favicon e metadados para cada cliente.
+category: development
+year: 2026
+role: Desenvolvimento
+cover: /media/images/projects/landing-model.png
+technologies: Javascript,HTML,CSS,Git
+links:
+  - title: Modelo publicado no Pages
+    url: https://lnltaylor.github.io/landing-page-base-catalogo-produtos/
+  - title: Portfólio no Github
+    url: https://github.com/LNLTaylor/landing-page-base-catalogo-produtos.git
 featured: false
 published: true
 ---
