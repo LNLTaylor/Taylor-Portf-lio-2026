@@ -15,6 +15,6 @@ links:
     url: https://lnltaylor.github.io/landing-page-base-catalogo-produtos/
   - title: Portfólio no Github
     url: https://github.com/LNLTaylor/landing-page-base-catalogo-produtos.git
-featured: false
+featured: true
 published: true
 ---
