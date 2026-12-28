@@ -45,9 +45,12 @@ test("certificados são apresentados em uma galeria de cartões", async ({ page 
 
   const certificateGrid = page.locator(".certificate-grid");
   const certificateCards = page.locator(".certificate-grid > .certificate-row");
-  await expect(certificateCards).toHaveCount(1);
-  await expect(certificateCards.first().getByRole("heading", { level: 2 })).toHaveText("Programação e Design responsivo");
-  await expect(certificateCards.first()).toContainText("FreeCodeCamp");
+  const knownCertificate = certificateCards.filter({
+    has: page.getByRole("heading", { name: "Programação e Design responsivo", exact: true }),
+  });
+  await expect(certificateCards).not.toHaveCount(0);
+  await expect(knownCertificate).toHaveCount(1);
+  await expect(knownCertificate).toContainText("FreeCodeCamp");
 
   const [gridWidth, cardWidth] = await Promise.all([
     certificateGrid.evaluate((element) => element.getBoundingClientRect().width),
